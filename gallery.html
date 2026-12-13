@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030812">
+  <meta name="description" content="ภาพกิจกรรมและสมาชิกพรรค SuraVision โรงเรียนสุรวิทยาคาร.">
+
+  <title>ภาพทีม SuraVision · สุรวิทยาคาร</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&family=Archivo:wdth,wght@125,700;125,800&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261201-suravision">
+
+  <style>
+    .gallery-published {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .gallery-published figure {
+      margin: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #0b1424;
+    }
+
+    .gallery-published img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.4s ease;
+      cursor: pointer;
+    }
+
+    .gallery-published figure:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-published figcaption {
+      padding: 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .gallery-published {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .gallery-published {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-published img {
+        height: 220px;
+      }
+    }
+
+    .gallery-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.92);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .gallery-lightbox.active {
+      display: flex;
+    }
+
+    .gallery-lightbox img {
+      max-width: 95%;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .gallery-lightbox button {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      background: transparent;
+      color: white;
+      border: none;
+      font-size: 36px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topline">
+    <span>SURA VISION · STUDENT COUNCIL PARTY</span>
+    <span>โรงเรียนสุรวิทยาคาร · จังหวัดสุรินทร์</span>
+  </div>
+
+  <header class="site-header">
+
+    <a class="brand" href="index.html" aria-label="หน้าเว็บพรรค SuraVision">
+      <span class="brand-crest">
+        <img src="suravision-logo.webp" alt="">
+      </span>
+
+      <span class="brand-copy">
+        <strong>SuraVision</strong>
+        <small>พรรคสภานักเรียนสุรวิทยาคาร</small>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <button id="menuToggle" class="menu-toggle" type="button"
+        aria-label="เปิดเมนูเว็บไซต์"
+        aria-expanded="false"
+        aria-controls="siteNav">
+
+        <span>เมนูเว็บไซต์</span>
+        <i data-lucide="menu" class="menu-icon icon" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <nav id="siteNav" class="site-nav" aria-label="เมนูเว็บไซต์" hidden>
+
+      <a href="about.html">
+        <span class="nav-number">01</span>
+        <span class="nav-copy"><strong>ผู้สมัคร</strong><small>CANDIDATE</small></span>
+        <span class="nav-arrow"><i data-lucide="arrow-up-right" class="icon"></i></span>
+      </a>
+
+      <a href="team.html">
+        <span class="nav-number">02</span>
+        <span class="nav-copy"><strong>ทีมงาน</strong><small>OUR TEAM</small></span>
+        <span class="nav-arrow"><i data-lucide="arrow-up-right" class="icon"></i></span>
+      </a>
+
+      <a href="activities.html">
+        <span class="nav-number">03</span>
+        <span class="nav-copy"><strong>นโยบาย</strong><small>POLICIES</small></span>
+        <span class="nav-arrow"><i data-lucide="arrow-up-right" class="icon"></i></span>
+      </a>
+
+      <a href="news.html">
+        <span class="nav-number">04</span>
+        <span class="nav-copy"><strong>กำหนดการและข่าว</strong><small>CAMPAIGN UPDATES</small></span>
+        <span class="nav-arrow"><i data-lucide="arrow-up-right" class="icon"></i></span>
+      </a>
+
+      <a href="gallery.html">
+        <span class="nav-number">05</span>
+        <span class="nav-copy"><strong>ภาพทีม</strong><small>GALLERY</small></span>
+        <span class="nav-arrow"><i data-lucide="arrow-up-right" class="icon"></i></span>
+      </a>
+
+      <a href="contact.html">
+        <span class="nav-number">06</span>
+        <span class="nav-copy"><strong>ถามและติดตาม</strong><small>CONTACT & FEEDBACK</small></span>
+        <span class="nav-arrow"><i data-lucide="arrow-up-right" class="icon"></i></span>
+      </a>
+
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="page-back section-wrap">
+      <a href="index.html">
+        <i data-lucide="arrow-left" class="icon"></i>
+        กลับหน้าแรก
+      </a>
+      <span>05 / GALLERY</span>
+    </div>
+
+    <section class="campaign-page section-wrap">
+
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">
+            <span>CAMPAIGN MOMENTS</span>
+            <span>ภาพทีม</span>
+          </div>
+
+          <h1>
+            บรรยากาศ<br>
+            <span class="blue-text">ระหว่างหาเสียง</span>
+          </h1>
+        </div>
+
+        <p>ภาพบรรยากาศการพบปะและทำกิจกรรมของทีม SuraVision</p>
+      </div>
+
+      <!-- GALLERY ทั้งหมด 79 รูป -->
+
+      <div class="gallery-published">
+
+        <!-- 01 - 10 -->
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_61.jpg" alt="ภาพกิจกรรม 1" loading="lazy"><figcaption>กิจกรรม SuraVision 01</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_62.jpg" alt="ภาพกิจกรรม 2" loading="lazy"><figcaption>กิจกรรม SuraVision 02</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_63.jpg" alt="ภาพกิจกรรม 3" loading="lazy"><figcaption>กิจกรรม SuraVision 03</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_64.jpg" alt="ภาพกิจกรรม 4" loading="lazy"><figcaption>กิจกรรม SuraVision 04</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_65.jpg" alt="ภาพกิจกรรม 5" loading="lazy"><figcaption>กิจกรรม SuraVision 05</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_66.jpg" alt="ภาพกิจกรรม 6" loading="lazy"><figcaption>กิจกรรม SuraVision 06</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_67.jpg" alt="ภาพกิจกรรม 7" loading="lazy"><figcaption>กิจกรรม SuraVision 07</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_68.jpg" alt="ภาพกิจกรรม 8" loading="lazy"><figcaption>กิจกรรม SuraVision 08</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_69.jpg" alt="ภาพกิจกรรม 9" loading="lazy"><figcaption>กิจกรรม SuraVision 09</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_70.jpg" alt="ภาพกิจกรรม 10" loading="lazy"><figcaption>กิจกรรม SuraVision 10</figcaption></figure>
+
+        <!-- 11 - 20 -->
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_71.jpg" alt="ภาพกิจกรรม 11" loading="lazy"><figcaption>กิจกรรม SuraVision 11</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_72.jpg" alt="ภาพกิจกรรม 12" loading="lazy"><figcaption>กิจกรรม SuraVision 12</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_73.jpg" alt="ภาพกิจกรรม 13" loading="lazy"><figcaption>กิจกรรม SuraVision 13</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_74.jpg" alt="ภาพกิจกรรม 14" loading="lazy"><figcaption>กิจกรรม SuraVision 14</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_75.jpg" alt="ภาพกิจกรรม 15" loading="lazy"><figcaption>กิจกรรม SuraVision 15</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_76.jpg" alt="ภาพกิจกรรม 16" loading="lazy"><figcaption>กิจกรรม SuraVision 16</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_77.jpg" alt="ภาพกิจกรรม 17" loading="lazy"><figcaption>กิจกรรม SuraVision 17</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_78.jpg" alt="ภาพกิจกรรม 18" loading="lazy"><figcaption>กิจกรรม SuraVision 18</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_79.jpg" alt="ภาพกิจกรรม 19" loading="lazy"><figcaption>กิจกรรม SuraVision 19</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_80.jpg" alt="ภาพกิจกรรม 20" loading="lazy"><figcaption>กิจกรรม SuraVision 20</figcaption></figure>
+
+        <!-- 21 - 30 -->
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_33.jpg" alt="ภาพกิจกรรม 21" loading="lazy"><figcaption>กิจกรรม SuraVision 21</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_34.jpg" alt="ภาพกิจกรรม 22" loading="lazy"><figcaption>กิจกรรม SuraVision 22</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_35.jpg" alt="ภาพกิจกรรม 23" loading="lazy"><figcaption>กิจกรรม SuraVision 23</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_36.jpg" alt="ภาพกิจกรรม 24" loading="lazy"><figcaption>กิจกรรม SuraVision 24</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_37.jpg" alt="ภาพกิจกรรม 25" loading="lazy"><figcaption>กิจกรรม SuraVision 25</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_38.jpg" alt="ภาพกิจกรรม 26" loading="lazy"><figcaption>กิจกรรม SuraVision 26</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_39.jpg" alt="ภาพกิจกรรม 27" loading="lazy"><figcaption>กิจกรรม SuraVision 27</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_40.jpg" alt="ภาพกิจกรรม 28" loading="lazy"><figcaption>กิจกรรม SuraVision 28</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_41.jpg" alt="ภาพกิจกรรม 29" loading="lazy"><figcaption>กิจกรรม SuraVision 29</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_42.jpg" alt="ภาพกิจกรรม 30" loading="lazy"><figcaption>กิจกรรม SuraVision 30</figcaption></figure>
+
+        <!-- 31 - 40 -->
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_43.jpg" alt="ภาพกิจกรรม 31" loading="lazy"><figcaption>กิจกรรม SuraVision 31</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_44.jpg" alt="ภาพกิจกรรม 32" loading="lazy"><figcaption>กิจกรรม SuraVision 32</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_45.jpg" alt="ภาพกิจกรรม 33" loading="lazy"><figcaption>กิจกรรม SuraVision 33</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_46.jpg" alt="ภาพกิจกรรม 34" loading="lazy"><figcaption>กิจกรรม SuraVision 34</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_47.jpg" alt="ภาพกิจกรรม 35" loading="lazy"><figcaption>กิจกรรม SuraVision 35</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_48.jpg" alt="ภาพกิจกรรม 36" loading="lazy"><figcaption>กิจกรรม SuraVision 36</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_49.jpg" alt="ภาพกิจกรรม 37" loading="lazy"><figcaption>กิจกรรม SuraVision 37</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_50.jpg" alt="ภาพกิจกรรม 38" loading="lazy"><figcaption>กิจกรรม SuraVision 38</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_51.jpg" alt="ภาพกิจกรรม 39" loading="lazy"><figcaption>กิจกรรม SuraVision 39</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_52.jpg" alt="ภาพกิจกรรม 40" loading="lazy"><figcaption>กิจกรรม SuraVision 40</figcaption></figure>
+        <!-- 41 - 50 -->
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_53.jpg" alt="ภาพกิจกรรม 41" loading="lazy"><figcaption>กิจกรรม SuraVision 41</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_54.jpg" alt="ภาพกิจกรรม 42" loading="lazy"><figcaption>กิจกรรม SuraVision 42</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_55.jpg" alt="ภาพกิจกรรม 43" loading="lazy"><figcaption>กิจกรรม SuraVision 43</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_56.jpg" alt="ภาพกิจกรรม 44" loading="lazy"><figcaption>กิจกรรม SuraVision 44</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_57.jpg" alt="ภาพกิจกรรม 45" loading="lazy"><figcaption>กิจกรรม SuraVision 45</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_58.jpg" alt="ภาพกิจกรรม 46" loading="lazy"><figcaption>กิจกรรม SuraVision 46</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_59.jpg" alt="ภาพกิจกรรม 47" loading="lazy"><figcaption>กิจกรรม SuraVision 47</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_26.jpg" alt="ภาพกิจกรรม 48" loading="lazy"><figcaption>กิจกรรม SuraVision 48</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_27.jpg" alt="ภาพกิจกรรม 49" loading="lazy"><figcaption>กิจกรรม SuraVision 49</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_28.jpg" alt="ภาพกิจกรรม 50" loading="lazy"><figcaption>กิจกรรม SuraVision 50</figcaption></figure>
+        <!-- 51 - 60 -->
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_29.jpg" alt="ภาพกิจกรรม 51" loading="lazy"><figcaption>กิจกรรม SuraVision 51</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_30.jpg" alt="ภาพกิจกรรม 52" loading="lazy"><figcaption>กิจกรรม SuraVision 52</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_31.jpg" alt="ภาพกิจกรรม 53" loading="lazy"><figcaption>กิจกรรม SuraVision 53</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_32.jpg" alt="ภาพกิจกรรม 54" loading="lazy"><figcaption>กิจกรรม SuraVision 54</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_1.jpg" alt="ภาพกิจกรรม 55" loading="lazy"><figcaption>กิจกรรม SuraVision 55</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_2.jpg" alt="ภาพกิจกรรม 56" loading="lazy"><figcaption>กิจกรรม SuraVision 56</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_3.jpg" alt="ภาพกิจกรรม 57" loading="lazy"><figcaption>กิจกรรม SuraVision 57</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_4.jpg" alt="ภาพกิจกรรม 58" loading="lazy"><figcaption>กิจกรรม SuraVision 58</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_5.jpg" alt="ภาพกิจกรรม 59" loading="lazy"><figcaption>กิจกรรม SuraVision 59</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_6.jpg" alt="ภาพกิจกรรม 60" loading="lazy"><figcaption>กิจกรรม SuraVision 60</figcaption></figure>
+        <!-- 61 - 70 -->
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_7.jpg" alt="ภาพกิจกรรม 61" loading="lazy"><figcaption>กิจกรรม SuraVision 61</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_8.jpg" alt="ภาพกิจกรรม 62" loading="lazy"><figcaption>กิจกรรม SuraVision 62</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_9.jpg" alt="ภาพกิจกรรม 63" loading="lazy"><figcaption>กิจกรรม SuraVision 63</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_10.jpg" alt="ภาพกิจกรรม 64" loading="lazy"><figcaption>กิจกรรม SuraVision 64</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_11.jpg" alt="ภาพกิจกรรม 65" loading="lazy"><figcaption>กิจกรรม SuraVision 65</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_12.jpg" alt="ภาพกิจกรรม 66" loading="lazy"><figcaption>กิจกรรม SuraVision 66</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_13.jpg" alt="ภาพกิจกรรม 67" loading="lazy"><figcaption>กิจกรรม SuraVision 67</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_14.jpg" alt="ภาพกิจกรรม 68" loading="lazy"><figcaption>กิจกรรม SuraVision 68</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_15.jpg" alt="ภาพกิจกรรม 69" loading="lazy"><figcaption>กิจกรรม SuraVision 69</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_16.jpg" alt="ภาพกิจกรรม 70" loading="lazy"><figcaption>กิจกรรม SuraVision 70</figcaption></figure>
+        <!-- 71 - 79 -->
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_17.jpg" alt="ภาพกิจกรรม 71" loading="lazy"><figcaption>กิจกรรม SuraVision 71</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_18.jpg" alt="ภาพกิจกรรม 72" loading="lazy"><figcaption>กิจกรรม SuraVision 72</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_19.jpg" alt="ภาพกิจกรรม 73" loading="lazy"><figcaption>กิจกรรม SuraVision 73</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_20.jpg" alt="ภาพกิจกรรม 74" loading="lazy"><figcaption>กิจกรรม SuraVision 74</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_21.jpg" alt="ภาพกิจกรรม 75" loading="lazy"><figcaption>กิจกรรม SuraVision 75</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_22.jpg" alt="ภาพกิจกรรม 76" loading="lazy"><figcaption>กิจกรรม SuraVision 76</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_23.jpg" alt="ภาพกิจกรรม 77" loading="lazy"><figcaption>กิจกรรม SuraVision 77</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_24.jpg" alt="ภาพกิจกรรม 78" loading="lazy"><figcaption>กิจกรรม SuraVision 78</figcaption></figure>
+        <figure><img src="imagesHaseang/LINE_ALBUM_หาเสียง_261209_25.jpg" alt="ภาพกิจกรรม 79" loading="lazy"><figcaption>กิจกรรม SuraVision 79</figcaption></figure>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+
+    <a class="brand footer-brand" href="index.html">
+      <span class="brand-crest">
+        <img src="suravision-logo.webp" alt="">
+      </span>
+
+      <span class="brand-copy">
+        <strong>SuraVision</strong>
+        <small>STUDENT COUNCIL PARTY · SWK</small>
+      </span>
+    </a>
+
+    <p>SURA VISION · SURAWITTAYAKARN</p>
+
+    <div class="footer-meta">
+      <a href="index.html">
+        กลับหน้าแรก
+        <i data-lucide="arrow-up" class="icon"></i>
+      </a>
+
+      <span>พรรค SuraVision · สภานักเรียนโรงเรียนสุรวิทยาคาร</span>
+      <span>© <span id="year"></span> STUDENT COUNCIL ELECTION</span>
+    </div>
+
+  </footer>
+
+  <!-- ระบบขยายรูป -->
+  <div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="ดูภาพขนาดใหญ่">
+    <button type="button" id="closeLightbox" aria-label="ปิดภาพ">&times;</button>
+    <img src="" alt="ภาพขนาดใหญ่" id="lightboxImage">
+  </div>
+
+  <script src="lucide.js?v=20261201-suravision"></script>
+  <script src="app.js?v=20261201-suravision"></script>
+
+  <script>
+    const galleryImages = document.querySelectorAll('.gallery-published img');
+    const lightbox = document.getElementById('galleryLightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const closeLightbox = document.getElementById('closeLightbox');
+
+    galleryImages.forEach(function(image) {
+      image.addEventListener('click', function() {
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+        lightbox.classList.add('active');
+      });
+    });
+
+    function closeGallery() {
+      lightbox.classList.remove('active');
+      lightboxImage.src = '';
+    }
+
+    closeLightbox.addEventListener('click', closeGallery);
+
+    lightbox.addEventListener('click', function(event) {
+      if (event.target === lightbox) {
+        closeGallery();
+      }
+    });
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        closeGallery();
+      }
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030812">
+  <meta name="description" content="ทำเนียบสมาชิกพรรค SuraVision โรงเรียนสุรวิทยาคาร">
+  <title>ทำเนียบสมาชิกพรรค SuraVision</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261202-background">
+  <script src="lucide.js?v=20261201-suravision"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Prompt", Arial, sans-serif;
+      background: #030812;
+      color: #fff;
+    }
+
+    .team-page-title {
+      max-width: 1260px;
+      margin: 35px auto 10px;
+      padding: 0 20px;
+    }
+
+    .team-page-title h1 {
+      font-size: clamp(25px, 4vw, 38px);
+      margin: 0 0 8px;
+    }
+
+    .team-page-title p {
+      color: #9fb8dc;
+      margin: 0;
+    }
+
+    .team-search-area {
+      max-width: 1260px;
+      margin: 25px auto 0;
+      padding: 0 20px;
+    }
+
+    #teamSearch {
+      width: 100%;
+      padding: 14px 17px;
+      border: 1px solid rgba(255, 255, 255, .15);
+      border-radius: 12px;
+      background: #0b1424;
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+    }
+
+    #teamSearch:focus {
+      border-color: #7da9ed;
+    }
+
+    #teamResultCount {
+      display: block;
+      margin-top: 12px;
+      color: #9fb8dc;
+      font-size: 14px;
+    }
+
+    .team-member-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 18px;
+      max-width: 1260px;
+      margin: auto;
+      padding: 25px 20px 50px;
+    }
+
+    .team-member-card {
+      overflow: hidden;
+      padding: 12px;
+      border-radius: 16px;
+      background: #0b1424;
+      border: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    .team-member-photo {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      cursor: pointer;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .team-member-photo:hover,
+    .team-member-photo:focus-visible {
+      transform: scale(1.02);
+      filter: brightness(1.06);
+      outline: 2px solid #7da9ed;
+      outline-offset: 2px;
+    }
+
+    .team-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: rgba(3, 8, 18, 0.92);
+      backdrop-filter: blur(6px);
+    }
+
+    .team-lightbox[hidden] {
+      display: none !important;
+    }
+
+    .team-lightbox-dialog {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: min(560px, 94vw);
+      max-height: 92vh;
+      width: 100%;
+    }
+
+    .team-lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 50%;
+      background: rgba(11, 20, 36, 0.9);
+      color: #fff;
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      z-index: 2;
+    }
+
+    .team-lightbox-close:hover,
+    .team-lightbox-close:focus-visible {
+      background: #1a2b49;
+      border-color: #7da9ed;
+      transform: scale(1.06);
+      outline: none;
+    }
+
+    .team-lightbox-img {
+      max-width: 100%;
+      max-height: 72vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, .15);
+      background: #0b1424;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .team-lightbox-caption {
+      margin-top: 14px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: rgba(11, 20, 36, 0.92);
+      border: 1px solid rgba(255, 255, 255, .12);
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .team-lightbox-role {
+      display: block;
+      color: #9fb8dc;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .team-lightbox-name {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .team-lightbox-meta {
+      margin-top: 4px;
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+
+    .team-member-role {
+      display: block;
+      margin-bottom: 8px;
+      color: #9fb8dc;
+      font-size: 14px;
+    }
+
+    .team-member-card h3 {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .team-member-detail {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, .12);
+      color: #cbd5e1;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .team-member-detail strong {
+      color: #fff;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    #teamNoResults {
+      text-align: center;
+      color: #cbd5e1;
+      padding: 30px 15px;
+    }
+
+    .team-member-card[hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .team-member-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      .team-member-photo {
+        height: 220px;
+      }
+
+      .team-member-card {
+        padding: 10px;
+      }
+
+      .team-member-card h3 {
+        font-size: 14px;
+      }
+
+      .team-member-role {
+        font-size: 12px;
+      }
+
+      .team-member-detail {
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .team-member-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- แถบด้านบน -->
+  <div class="topline">
+    <span>SURA VISION · STUDENT COUNCIL PARTY</span>
+    <span>โรงเรียนสุรวิทยาคาร · จังหวัดสุรินทร์</span>
+  </div>
+
+  <!-- เมนูเว็บไซต์ -->
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="หน้าเว็บพรรค SuraVision">
+      <span class="brand-crest">
+        <img src="suravision-logo.webp" alt="">
+      </span>
+      <span class="brand-copy">
+        <strong>SuraVision</strong>
+        <small>พรรคสภานักเรียนสุรวิทยาคาร</small>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="เปิดเมนูเว็บไซต์" aria-expanded="false"
+        aria-controls="siteNav">
+        <span>เมนูเว็บไซต์</span>
+        <i data-lucide="menu" class="menu-icon icon" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <nav id="siteNav" class="site-nav" aria-label="เมนูเว็บไซต์" hidden>
+      <a href="about.html">
+        <span class="nav-number">01</span>
+        <span class="nav-copy"><strong>ผู้สมัคร</strong><small>CANDIDATE</small></span>
+        <span class="nav-arrow"><i data-lucide="arrow-up-right" class="icon"></i></span>
+      </a>
+
+      <a href="team.html">
+        <span class="nav-number">02</span>
+        <span class="nav-copy"><strong>ทีมงาน</strong><small>OUR TEAM</small></span>
+        <span class="nav-arrow"><i data-lucide="arrow-up-right" class="icon"></i></span>
+      </a>
+
+      <a href="activities.html">
+        <span class="nav-number">03</span>
+        <span class="nav-copy"><strong>นโยบาย</strong><small>POLICIES</small></span>
+        <span class="nav-arrow"><i data-lucide="arrow-up-right" class="icon"></i></span>
+      </a>
+
+      <a href="news.html">
+        <span class="nav-number">04</span>
+        <span class="nav-copy"><strong>กำหนดการและข่าว</strong><small>CAMPAIGN UPDATES</small></span>
+        <span class="nav-arrow"><i data-lucide="arrow-up-right" class="icon"></i></span>
+      </a>
+
+      <a href="gallery.html">
+        <span class="nav-number">05</span>
+        <span class="nav-copy"><strong>ภาพทีม</strong><small>GALLERY</small></span>
+        <span class="nav-arrow"><i data-lucide="arrow-up-right" class="icon"></i></span>
+      </a>
+
+      <a href="contact.html">
+        <span class="nav-number">06</span>
+        <span class="nav-copy"><strong>ถามและติดตาม</strong><small>CONTACT & FEEDBACK</small></span>
+        <span class="nav-arrow"><i data-lucide="arrow-up-right" class="icon"></i></span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- หัวข้อหน้า -->
+  <section class="team-page-title">
+    <h1>ทำเนียบสมาชิกพรรค</h1>
+    <p>SuraVision · Our Team</p>
+  </section>
+
+  <!-- ช่องค้นหา -->
+  <div class="team-search-area">
+    <input type="search" id="teamSearch" placeholder="ค้นหาชื่อสมาชิก ห้องเรียน หรือแผนการเรียน..."
+      aria-label="ค้นหาสมาชิก">
+    <span id="teamResultCount">แสดง 62 จาก 62 รายชื่อ</span>
+  </div>
+
+  <!-- รายชื่อสมาชิก 62 คน -->
+  <div id="teamDirectory" class="team-member-grid">
+
+    <article class="team-member-card" data-team-member data-search="นายพงศกร นิ่มเจริญ หัวหน้าพรรค">
+      <img class="team-member-photo" src="images/1.พงศกร.jpg" alt="นายพงศกร นิ่มเจริญ" loading="lazy">
+      <span class="team-member-role">หัวหน้าพรรค</span>
+      <h3>นายพงศกร นิ่มเจริญ</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวธัญชนก คำนุ รองหัวหน้าพรรค คนที่หนึ่ง">
+      <img class="team-member-photo" src="images/2.ธัญชนก.jpg" alt="นางสาวธัญชนก คำนุ" loading="lazy">
+      <span class="team-member-role">รองหัวหน้าพรรค คนที่หนึ่ง</span>
+      <h3>นางสาวธัญชนก คำนุ</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวผกาวดี พรมมี รองหัวหน้าพรรค คนที่สอง">
+      <img class="team-member-photo" src="images/3.ผกาวดี.jpg" alt="นางสาวผกาวดี พรมมี" loading="lazy">
+      <span class="team-member-role">รองหัวหน้าพรรค คนที่สอง</span>
+      <h3>นางสาวผกาวดี พรมมี</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นายธนากร แซ่จอง นายทะเบียนพรรค">
+      <img class="team-member-photo" src="images/4.ธนากร.jpg" alt="นายธนากร แซ่จอง" loading="lazy">
+      <span class="team-member-role">นายทะเบียนพรรค</span>
+      <h3>นายธนากร แซ่จอง</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวณปภัช สงวนดี เหรัญญิกพรรค">
+      <img class="team-member-photo" src="images/5.ณปภัช.jpg" alt="นางสาวณปภัช สงวนดี" loading="lazy">
+      <span class="team-member-role">เหรัญญิกพรรค</span>
+      <h3>นางสาวณปภัช สงวนดี</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวสุพิชฌาย์ หาญอาจ โฆษกพรรค">
+      <img class="team-member-photo" src="images/6.สุพิชฌาย์.jpg" alt="นางสาวสุพิชฌาย์ หาญอาจ" loading="lazy">
+      <span class="team-member-role">โฆษกพรรค</span>
+      <h3>นางสาวสุพิชฌาย์ หาญอาจ</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวฟารดา บุญล้อม กรรมการบริหารพรรค">
+      <img class="team-member-photo" src="images/7.ฟารดา.jpg" alt="นางสาวฟารดา บุญล้อม" loading="lazy">
+      <span class="team-member-role">กรรมการบริหารพรรค</span>
+      <h3>นางสาวฟารดา บุญล้อม</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นายคณาพงษ์ เจือจันทร์ กรรมการบริหารพรรค">
+      <img class="team-member-photo" src="images/8.คณาพงษ์.jpg" alt="นายคณาพงษ์ เจือจันทร์" loading="lazy">
+      <span class="team-member-role">กรรมการบริหารพรรค</span>
+      <h3>นายคณาพงษ์ เจือจันทร์</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวภูริชชญา สิงห์โตทอง เลขานุการพรรค">
+      <img class="team-member-photo" src="images/9.ภูริชชญา.jpg" alt="นางสาวภูริชชญา สิงห์โตทอง" loading="lazy">
+      <span class="team-member-role">เลขานุการพรรค</span>
+      <h3>นางสาวภูริชชญา สิงห์โตทอง</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นายฐปนรรฆ์ พุทธิธรรมคุณ ผู้ช่วยเลขานุการพรรค">
+      <img class="team-member-photo" src="images/10.ฐปนรรฆ์.jpg" alt="นายฐปนรรฆ์ พุทธิธรรมคุณ" loading="lazy">
+      <span class="team-member-role">ผู้ช่วยเลขานุการพรรค</span>
+      <h3>นายฐปนรรฆ์ พุทธิธรรมคุณ</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวชุติมา นาสำแดง กรรมการพรรค">
+      <img class="team-member-photo" src="images/11.ชุติมา.jpg" alt="นางสาวชุติมา นาสำแดง" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวชุติมา นาสำแดง</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นายเกียรติคุณ สุวรรณโค กรรมการพรรค">
+      <img class="team-member-photo" src="images/12.เกียรติคุณ.jpg" alt="นายเกียรติคุณ สุวรรณโค" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นายเกียรติคุณ สุวรรณโค</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวศิริพรรณ พิศวงค์ กรรมการพรรค">
+      <img class="team-member-photo" src="images/13.ศิริพรรณ.jpg" alt="นางสาวศิริพรรณ พิศวงค์" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวศิริพรรณ พิศวงค์</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวสิรภัทสร ใจพร กรรมการพรรค">
+      <img class="team-member-photo" src="images/14.สิรภัทสร.jpg" alt="นางสาวสิรภัทสร ใจพร" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวสิรภัทสร ใจพร</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวกชนิภา ใจกล้า กรรมการพรรค">
+      <img class="team-member-photo" src="images/15.กชนิภา.jpg" alt="นางสาวกชนิภา ใจกล้า" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวกชนิภา ใจกล้า</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นายรุ่งโรจน์ กมุติรา กรรมการพรรค">
+      <img class="team-member-photo" src="images/16.รุ่งโรจน์.jpg" alt="นายรุ่งโรจน์ กมุติรา" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นายรุ่งโรจน์ กมุติรา</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวรวิสรา เดชมุงคุณ กรรมการพรรค">
+      <img class="team-member-photo" src="images/17.รวิสรา.jpg" alt="นางสาวรวิสรา เดชมุงคุณ" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวรวิสรา เดชมุงคุณ</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวสุพิชชา แป้นทอง กรรมการพรรค">
+      <img class="team-member-photo" src="images/18.สุพิชชา.jpg" alt="นางสาวสุพิชชา แป้นทอง" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวสุพิชชา แป้นทอง</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวเมธาวี ซ่อมทอง กรรมการพรรค">
+      <img class="team-member-photo" src="images/19.เมธาวี.jpg" alt="นางสาวเมธาวี ซ่อมทอง" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวเมธาวี ซ่อมทอง</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวสร้อยฟ้า เกิดเหมาะ กรรมการพรรค">
+      <img class="team-member-photo" src="images/20.สร้อยฟ้า.jpg" alt="นางสาวสร้อยฟ้า เกิดเหมาะ" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวสร้อยฟ้า เกิดเหมาะ</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวญาณาพร สาคร กรรมการพรรค">
+      <img class="team-member-photo" src="images/21.ญาณาพร.jpg" alt="นางสาวญาณาพร สาคร" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวญาณาพร สาคร</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวณัชชภรณ์ ประทีปชัชวาลย์ กรรมการพรรค">
+      <img class="team-member-photo" src="images/22.ณัชชภรณ์.jpg" alt="นางสาวณัชชภรณ์ ประทีปชัชวาลย์" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวณัชชภรณ์ ประทีปชัชวาลย์</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวพัชรพร แสนกล้า กรรมการพรรค">
+      <img class="team-member-photo" src="images/23.พัชรพร.jpg" alt="นางสาวพัชรพร แสนกล้า" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวพัชรพร แสนกล้า</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวกุลนัฐฐา ยอดดี กรรมการพรรค">
+      <img class="team-member-photo" src="images/24.กุลนัฐฐา.jpg" alt="นางสาวกุลนัฐฐา ยอดดี" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวกุลนัฐฐา ยอดดี</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นายณัฐพัฒน์ พรหมทอง กรรมการพรรค">
+      <img class="team-member-photo" src="images/25.ณัฐพัฒน์.jpg" alt="นายณัฐพัฒน์ พรหมทอง" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นายณัฐพัฒน์ พรหมทอง</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวอภิญญา ช่องงาม กรรมการพรรค">
+      <img class="team-member-photo" src="images/26.อภิญญา.jpg" alt="นางสาวอภิญญา ช่องงาม" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวอภิญญา ช่องงาม</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นายเทพทนง วงค์คำจันทร์ กรรมการพรรค">
+      <img class="team-member-photo" src="images/27.เทพทนง.jpg" alt="นายเทพทนง วงค์คำจันทร์" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นายเทพทนง วงค์คำจันทร์</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวกิตติ์ศิญานัช รัตนวงกต กรรมการพรรค">
+      <img class="team-member-photo" src="images/28.กิตติ์ศิญานัช.jpg" alt="นางสาวกิตติ์ศิญานัช รัตนวงกต"
+        loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวกิตติ์ศิญานัช รัตนวงกต</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นายปวีร์ วงศ์ฉลาด กรรมการพรรค">
+      <img class="team-member-photo" src="images/29.ปวีร์.jpg" alt="นายปวีร์ วงศ์ฉลาด" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นายปวีร์ วงศ์ฉลาด</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวอนุตตรีย์ ประดับ กรรมการพรรค">
+      <img class="team-member-photo" src="images/30.อนุตตรีย์.jpg" alt="นางสาวอนุตตรีย์ ประดับ" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวอนุตตรีย์ ประดับ</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นายปุญญพัฒน์ สัมฤทธิ์ กรรมการพรรค">
+      <img class="team-member-photo" src="images/31.ปุญญพัฒน์.jpg" alt="นายปุญญพัฒน์ สัมฤทธิ์" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นายปุญญพัฒน์ สัมฤทธิ์</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นายสิรภพ ยืนยง กรรมการพรรค">
+      <img class="team-member-photo" src="images/32.สิรภพ.jpg" alt="นายสิรภพ ยืนยง" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นายสิรภพ ยืนยง</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวปัณณารัตน์ วงศ์คณานิตย์ กรรมการพรรค">
+      <img class="team-member-photo" src="images/33.ปัณณารัตน์.jpg" alt="นางสาวปัณณารัตน์ วงศ์คณานิตย์" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวปัณณารัตน์ วงศ์คณานิตย์</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวอภิญญานันท์ เฉลาจินดารัตน์ กรรมการพรรค">
+      <img class="team-member-photo" src="images/34.อภิญญานันท์.jpg" alt="นางสาวอภิญญานันท์ เฉลาจินดารัตน์"
+        loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวอภิญญานันท์ เฉลาจินดารัตน์</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวพนิตพิชา ตาอุดม กรรมการพรรค">
+      <img class="team-member-photo" src="images/35.พนิตพิชา.jpg" alt="นางสาวพนิตพิชา ตาอุดม" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวพนิตพิชา ตาอุดม</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวปัณณรัตน์ จินดากุล กรรมการพรรค">
+      <img class="team-member-photo" src="images/36.ปัณณรัตน์.jpg" alt="นางสาวปัณณรัตน์ จินดากุล" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวปัณณรัตน์ จินดากุล</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวผริตา ควรดี กรรมการพรรค">
+      <img class="team-member-photo" src="images/37.ผริตา.jpg" alt="นางสาวผริตา ควรดี" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวผริตา ควรดี</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นายธนโชติ งามมาก กรรมการพรรค">
+      <img class="team-member-photo" src="images/38.ธนโชติ.jpg" alt="นายธนโชติ งามมาก" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นายธนโชติ งามมาก</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นายวิชิตชัย สิงหะ กรรมการพรรค">
+      <img class="team-member-photo" src="images/39.วิชิตชัย.jpg" alt="นายวิชิตชัย สิงหะ" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นายวิชิตชัย สิงหะ</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวปิยธิดา พาสมบูรณ์ กรรมการพรรค">
+      <img class="team-member-photo" src="images/40.ปิยธิดา.jpg" alt="นางสาวปิยธิดา พาสมบูรณ์" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวปิยธิดา พาสมบูรณ์</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นายนนทกร นรสาร กรรมการพรรค">
+      <img class="team-member-photo" src="images/41.นนทกร.jpg" alt="นายนนทกร นรสาร" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นายนนทกร นรสาร</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวคีตภัทร ช่องวารินทร์ กรรมการพรรค">
+      <img class="team-member-photo" src="images/42.คีตภัทร.jpg" alt="นางสาวคีตภัทร ช่องวารินทร์" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวคีตภัทร ช่องวารินทร์</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวอารีรัตน์ ดีอยู่ กรรมการพรรค">
+      <img class="team-member-photo" src="images/43.อารีรัตน์.jpg" alt="นางสาวอารีรัตน์ ดีอยู่" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวอารีรัตน์ ดีอยู่</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นายไชยอนันต์ สำราญ กรรมการพรรค">
+      <img class="team-member-photo" src="images/44.ไชยอนันต์.jpg" alt="นายไชยอนันต์ สำราญ" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นายไชยอนันต์ สำราญ</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นายธีรกานต์ พิมพ์สาร กรรมการพรรค">
+      <img class="team-member-photo" src="images/45.ธีรกานต์.jpg" alt="นายธีรกานต์ พิมพ์สาร" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นายธีรกานต์ พิมพ์สาร</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวนาราภัทร สายโรจน์ กรรมการพรรค">
+      <img class="team-member-photo" src="images/46.นาราภัทร.jpg" alt="นางสาวนาราภัทร สายโรจน์" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวนาราภัทร สายโรจน์</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวศิริวิมล พงษ์พิลา กรรมการพรรค">
+      <img class="team-member-photo" src="images/47.ศิริวิมล.jpg" alt="นางสาวศิริวิมล พงษ์พิลา" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวศิริวิมล พงษ์พิลา</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นายณัฐชนน ผดุงสุข กรรมการพรรค">
+      <img class="team-member-photo" src="images/48.ณัฐชนน.jpg" alt="นายณัฐชนน ผดุงสุข" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นายณัฐชนน ผดุงสุข</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวอารยา ภิรมย์ตระกูล กรรมการพรรค">
+      <img class="team-member-photo" src="images/49.อารยา.jpg" alt="นางสาวอารยา ภิรมย์ตระกูล" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวอารยา ภิรมย์ตระกูล</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวสุทธิดา กันนุฬา กรรมการพรรค">
+      <img class="team-member-photo" src="images/50.สุทธิดา.jpg" alt="นางสาวสุทธิดา กันนุฬา" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวสุทธิดา กันนุฬา</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาวภรภิญ มะโนชาติ กรรมการพรรค">
+      <img class="team-member-photo" src="images/51.ภรภิญ.jpg" alt="นางสาวภรภิญ มะโนชาติ" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาวภรภิญ มะโนชาติ</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นายฉันทวิชช์ ฉัตราพงศกรกุล กรรมการพรรค">
+      <img class="team-member-photo" src="images/52.ฉันทวิชช์.jpg" alt="นายฉันทวิชช์ ฉัตราพงศกรกุล" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นายฉันทวิชช์ ฉัตราพงศกรกุล</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นายธราดล บรรเทิงสุข กรรมการพรรค">
+      <img class="team-member-photo" src="images/53.ธราดล.jpg" alt="นายธราดล บรรเทิงสุข" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นายธราดล บรรเทิงสุข</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นายธัญพิสิษฐ์ สิทธิเสือ กรรมการพรรค">
+      <img class="team-member-photo" src="images/54.ธัญพิสิษฐิ์.jpg" alt="นายธัญพิสิษฐ์ สิทธิเสือ" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นายธัญพิสิษฐ์ สิทธิเสือ</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นายพชร อภิวัชรารัตน์ กรรมการพรรค">
+      <img class="team-member-photo" src="images/55.พชร.jpg" alt="นายพชร อภิวัชรารัตน์" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นายพชร อภิวัชรารัตน์</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นายกวีวัฒน์ วิเศษรัมย์ กรรมการพรรค">
+      <img class="team-member-photo" src="images/56.กวีวัฒน์.jpg" alt="นายกวีวัฒน์ วิเศษรัมย์" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นายกวีวัฒน์ วิเศษรัมย์</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นายธราธร บรรเทิงสุข กรรมการพรรค">
+      <img class="team-member-photo" src="images/57.ธราธร.jpg" alt="นายธราธร บรรเทิงสุข" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นายธราธร บรรเทิงสุข</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นายกลวัชร เกษหอม กรรมการพรรค">
+      <img class="team-member-photo" src="images/58.กลวัชร.jpg" alt="นายกลวัชร เกษหอม" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นายกลวัชร เกษหอม</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นางสาววันปีใหม่ จันทนุภา กรรมการพรรค">
+      <img class="team-member-photo" src="images/59.วันปีใหม่.jpg" alt="นางสาววันปีใหม่ จันทนุภา" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นางสาววันปีใหม่ จันทนุภา</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นายนเรนทร์ฤทธิ์ สุขจิต กรรมการพรรค">
+      <img class="team-member-photo" src="images/60.นเรนทร์ฤทธิ์.jpg" alt="นายนเรนทร์ฤทธิ์ สุขจิต" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นายนเรนทร์ฤทธิ์ สุขจิต</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นายภูวิช เกิดเหมาะ กรรมการพรรค">
+      <img class="team-member-photo" src="images/61.ภูวิช.jpg" alt="นายภูวิช เกิดเหมาะ" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นายภูวิช เกิดเหมาะ</h3>
+    </article>
+
+    <article class="team-member-card" data-team-member data-search="นายณัฏฐกิตติ์ วิริยกิจจา กรรมการพรรค">
+      <img class="team-member-photo" src="images/62.ณัฏฐกิตติ์.jpg" alt="นายณัฏฐกิตติ์ วิริยกิจจา" loading="lazy">
+      <span class="team-member-role">กรรมการพรรค</span>
+      <h3>นายณัฏฐกิตติ์ วิริยกิจจา</h3>
+    </article>
+
+  </div>
+
+  <p id="teamNoResults" hidden>
+    ไม่พบรายชื่อสมาชิกที่ค้นหา
+  </p>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> SuraVision · โรงเรียนสุรวิทยาคาร</p>
+  </footer>
+
+  <!-- หน้าต่างดูรูปภาพสมาชิก -->
+  <div id="teamLightbox" class="team-lightbox" role="dialog" aria-modal="true" aria-labelledby="teamLightboxName"
+    hidden>
+    <button type="button" id="teamLightboxClose" class="team-lightbox-close" aria-label="ปิดรูปภาพ">&times;</button>
+    <div class="team-lightbox-dialog">
+      <img id="teamLightboxImg" class="team-lightbox-img" src="" alt="">
+      <div class="team-lightbox-caption">
+        <span id="teamLightboxRole" class="team-lightbox-role"></span>
+        <h3 id="teamLightboxName" class="team-lightbox-name"></h3>
+        <div id="teamLightboxMeta" class="team-lightbox-meta"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ระบบเมนู ค้นหา และข้อมูลสมาชิก -->
+  <script>
+    (() => {
+      const menuToggle = document.querySelector("#menuToggle");
+      const siteNav = document.querySelector("#siteNav");
+
+      const closeMenu = () => {
+        if (!siteNav || !menuToggle) return;
+        siteNav.hidden = true;
+        menuToggle.setAttribute("aria-expanded", "false");
+      };
+
+      menuToggle?.addEventListener("click", () => {
+        const open = siteNav?.hidden ?? true;
+        if (siteNav) siteNav.hidden = !open;
+        menuToggle.setAttribute("aria-expanded", String(open));
+      });
+
+      document.addEventListener("click", event => {
+        if (
+          siteNav &&
+          !siteNav.hidden &&
+          !siteNav.contains(event.target) &&
+          !menuToggle?.contains(event.target)
+        ) {
+          closeMenu();
+        }
+      });
+
+      const teamLightbox = document.querySelector("#teamLightbox");
+      const teamLightboxImg = document.querySelector("#teamLightboxImg");
+      const teamLightboxRole = document.querySelector("#teamLightboxRole");
+      const teamLightboxName = document.querySelector("#teamLightboxName");
+      const teamLightboxMeta = document.querySelector("#teamLightboxMeta");
+      const teamLightboxClose = document.querySelector("#teamLightboxClose");
+      let lastFocusedPhoto = null;
+
+      const closeLightbox = () => {
+        if (!teamLightbox || teamLightbox.hidden) return;
+        teamLightbox.hidden = true;
+        if (teamLightboxImg) {
+          teamLightboxImg.src = "";
+          teamLightboxImg.alt = "";
+        }
+        document.body.style.overflow = "";
+        lastFocusedPhoto?.focus?.();
+        lastFocusedPhoto = null;
+      };
+
+      const openLightbox = (photo, card) => {
+        if (!teamLightbox || !teamLightboxImg || !photo) return;
+        const role = card.querySelector(".team-member-role")?.textContent?.trim() || "";
+        const name = card.querySelector("h3")?.textContent?.trim() || photo.alt || "";
+        const detailParts = [...card.querySelectorAll(".team-member-detail > div")]
+          .map(el => el.textContent?.replace(/\s+/g, " ")?.trim())
+          .filter(Boolean);
+        const detail = detailParts.join(" · ");
+
+        teamLightboxImg.src = photo.currentSrc || photo.src;
+        teamLightboxImg.alt = photo.alt || name;
+        if (teamLightboxRole) teamLightboxRole.textContent = role;
+        if (teamLightboxName) teamLightboxName.textContent = name;
+        if (teamLightboxMeta) {
+          teamLightboxMeta.textContent = detail;
+          teamLightboxMeta.hidden = !detail;
+        }
+
+        lastFocusedPhoto = photo;
+        teamLightbox.hidden = false;
+        document.body.style.overflow = "hidden";
+        teamLightboxClose?.focus?.();
+      };
+
+      document.addEventListener("keydown", event => {
+        if (event.key !== "Escape") return;
+        if (teamLightbox && !teamLightbox.hidden) {
+          closeLightbox();
+          return;
+        }
+        closeMenu();
+      });
+
+      teamLightboxClose?.addEventListener("click", closeLightbox);
+
+      teamLightbox?.addEventListener("click", event => {
+        if (!event.target.closest(".team-lightbox-img, .team-lightbox-caption, .team-lightbox-close")) {
+          closeLightbox();
+        }
+      });
+
+      document.querySelectorAll("#siteNav a").forEach(link => {
+        link.addEventListener("click", closeMenu);
+      });
+
+      window.lucide?.createIcons?.();
+
+      // ข้อมูลสมาชิก 62 คน
+      const teamDetails = [
+        ["4/5", "วิทย์ - คณิต (พลังสิบ)"],
+        ["4/5", "วิทย์ - คณิต (พลังสิบ)"],
+        ["4/5", "วิทย์ - คณิต (พลังสิบ)"],
+        ["4/9", "วิทย์-คณิต"],
+        ["4/5", "วิทย์ - คณิต (พลังสิบ)"],
+        ["5/7", "วิทย์-คณิต"],
+        ["4/5", "วิทย์ - คณิต (พลังสิบ)"],
+        ["4/6", "วิทย์ - คณิต (พลังสิบ)"],
+        ["4/2", "SMET"],
+        ["4/5", "วิทย์ - คณิต (พลังสิบ)"],
+        ["4/5", "วิทย์ - คณิต (พลังสิบ)"],
+        ["4/2", "SMET"],
+        ["4/5", "วิทย์ - คณิต (พลังสิบ)"],
+        ["5/7", "วิทย์-คณิต"],
+        ["5/13", "ศิลป์-ภาษา"],
+        ["4/1", "SMTE"],
+        ["5/7", "วิทย์-คณิต"],
+        ["4/2", "SMET"],
+        ["4/5", "วิทย์ - คณิต (พลังสิบ)"],
+        ["4/6", "วิทย์ - คณิต (พลังสิบ)"],
+        ["4/5", "วิทย์ - คณิต (พลังสิบ)"],
+        ["4/7", "วิทย์-คณิต"],
+        ["4/7", "วิทย์-คณิต"],
+        ["4/16", "ศิลป์-คำนวณ"],
+        ["4/2", "SMET"],
+        ["4/7", "วิทย์-คณิต"],
+        ["4/1", "SMTE"],
+        ["4/7", "วิทย์-คณิต"],
+        ["4/1", "SMET"],
+        ["4/2", "SMTE"],
+        ["4/7", "วิทย์-คณิต"],
+        ["4/9", "วิทย์-คณิต"],
+        ["4/5", "วิทย์ - คณิต (พลังสิบ)"],
+        ["4/3", "IEP"],
+        ["4/6", "วิทย์ - คณิต (พลังสิบ)"],
+        ["4/15", "ศิลป์-คำนวณ"],
+        ["4/6", "วิทย์ - คณิต (พลังสิบ)"],
+        ["4/2", "SMET"],
+        ["4/2", "SMET"],
+        ["4/3", "IEP"],
+        ["4/5", "วิทย์ - คณิต (พลังสิบ)"],
+        ["4/6", "วิทย์ - คณิต (พลังสิบ)"],
+        ["4/4", "วิทย์-คณิต-เทคโนโลยี"],
+        ["4/16", "ศิลป์-คำนวณ"],
+        ["4/1", "SMTE"],
+        ["4/5", "วิทย์ - คณิต (พลังสิบ)"],
+        ["4/9", "วิทย์-คณิต"],
+        ["4/5", "วิทย์ - คณิต (พลังสิบ)"],
+        ["4/7", "วิทย์-คณิต"],
+        ["4/9", "วิทย์-คณิต"],
+        ["4/9", "วิทย์-คณิต"],
+        ["4/5", "วิทย์ - คณิต (พลังสิบ)"],
+        ["4/5", "วิทย์ - คณิต (พลังสิบ)"],
+        ["4/3", "IEP"],
+        ["4/5", "วิทย์ - คณิต (พลังสิบ)"],
+        ["4/2", "SMET"],
+        ["4/2", "SMET"],
+        ["4/5", "วิทย์ - คณิต (พลังสิบ)"],
+        ["4/9", "วิทย์-คณิต"],
+        ["4/5", "วิทย์ - คณิต (พลังสิบ)"],
+        ["4/9", "วิทย์-คณิต"],
+        ["4/8", "วิทย์-คณิต"]
+      ];
+
+      const teamSearch = document.querySelector("#teamSearch");
+      const teamCards = [
+        ...document.querySelectorAll("[data-team-member]")
+      ];
+
+      const teamResultCount =
+        document.querySelector("#teamResultCount");
+
+      const teamNoResults =
+        document.querySelector("#teamNoResults");
+
+      // เพิ่มข้อมูลชั้นเรียนและแผนการเรียนใต้ชื่อ
+      teamCards.forEach((card, index) => {
+        const data = teamDetails[index];
+        if (!data) return;
+
+        const [room, program] = data;
+
+        card.dataset.search =
+          `${card.dataset.search || ""} ${room} ${program}`;
+
+        if (card.querySelector(".team-member-detail")) return;
+
+        const detail = document.createElement("div");
+        detail.className = "team-member-detail";
+
+        const roomLine = document.createElement("div");
+        roomLine.innerHTML =
+          `ชั้นเรียน: <strong>ม.${room}</strong>`;
+
+        const programLine = document.createElement("div");
+        programLine.innerHTML =
+          `แผนการเรียน: <strong>${program}</strong>`;
+
+        detail.append(roomLine, programLine);
+        card.appendChild(detail);
+      });
+
+      // เปิดดูรูปภาพสมาชิกเมื่อกดที่รูป
+      teamCards.forEach(card => {
+        const photo = card.querySelector(".team-member-photo");
+        if (!photo) return;
+
+        const memberName = card.querySelector("h3")?.textContent?.trim() || photo.alt || "สมาชิก";
+        photo.setAttribute("role", "button");
+        photo.setAttribute("tabindex", "0");
+        photo.setAttribute("aria-label", `ดูรูปภาพของ ${memberName}`);
+
+        photo.addEventListener("click", () => {
+          openLightbox(photo, card);
+        });
+
+        photo.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openLightbox(photo, card);
+          }
+        });
+      });
+
+      // ระบบค้นหาสมาชิก
+      const updateSearch = () => {
+        const query = (teamSearch?.value || "")
+          .trim()
+          .toLocaleLowerCase("th");
+
+        let visible = 0;
+
+        teamCards.forEach(card => {
+          const searchableText = (
+            `${card.dataset.search || ""} ${card.textContent}`
+          ).toLocaleLowerCase("th");
+
+          const match = searchableText.includes(query);
+
+          card.hidden = !match;
+
+          if (match) visible++;
+        });
+
+        if (teamResultCount) {
+          teamResultCount.textContent =
+            `แสดง ${visible} จาก ${teamCards.length} รายชื่อ`;
+        }
+
+        if (teamNoResults) {
+          teamNoResults.hidden = visible !== 0;
+        }
+      };
+
+      teamSearch?.addEventListener("input", updateSearch);
+
+      // ปีปัจจุบัน
+      const year = document.querySelector("#year");
+
+      if (year) {
+        year.textContent = String(new Date().getFullYear());
+      }
+
+      // ตรวจจำนวนสมาชิกกับข้อมูลชั้นเรียน
+      if (teamCards.length !== teamDetails.length) {
+        console.warn(
+          `จำนวนการ์ดสมาชิก ${teamCards.length} คน แต่ข้อมูลชั้นเรียน ${teamDetails.length} รายการ`
+        );
+      }
+
+      updateSearch();
+    })();
+  </script>
+
+</body>
+
+</html>
